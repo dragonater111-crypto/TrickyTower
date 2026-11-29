@@ -35,7 +35,7 @@ public class TrickyTower {
         System.out.println("                 WELCOME TO TRICKY TOWER                  ");
         System.out.println("==========================================================");
         System.out.println("You awaken on Floor 1 with no memory of how you arrived.");
-        System.out.println("Your fingernails look strangely dark and hooked in the torchlight.../n");
+        System.out.println("Your fingernails look strangely dark and hooked in the torchlight...\n");
 
         boolean running = true;
         while (running && !player.hasEscapedTower()) {
@@ -47,13 +47,13 @@ public class TrickyTower {
             int floor = player.getCurrentFloor();
             Tower activeTrial = trials[floor - 1];
 
-            System.out.println("/n----------------------------------------------------------");
+            System.out.println("\n----------------------------------------------------------");
             System.out.printf("FLOOR %d / 4 | %s%n", floor, activeTrial.getRoomName());
             System.out.printf("Self: %s | Trial Cleared: %s | Coin Odds: %.0f%%%n",
                     player.getFormTitle(),
                     player.isFloorCleared(floor) ? "YES" : "NO",
                     player.getCoinFlipWinChance() * 100);
-            System.out.println("----------------------------------------------------------/n");
+            System.out.println("----------------------------------------------------------\n");
 
             displayFloorOptions(floor);
             System.out.print("Enter choice: ");
