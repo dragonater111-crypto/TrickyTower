@@ -2,23 +2,92 @@ import java.util.Random;
 import java.util.Scanner;
 
 /**
- * Represents the Coin Flip trial and training mechanics in Tricky Tower.
- * Odds of winning increase if the player has talked to the Gambler NPC
- * and trained on a previous floor.
+ * Floor 3 Trial: The Gambler's Den and the Weighted Iron Coin Flip.
+ * Extends {@link Tower} to participate polymorphically in the Tricky Tower game loop.
+ * Odds of winning increase if the player reads Gambling Tactics, talks to the Gambler NPC,
+ * and trains at the practice table.
  */
-public class CoinFlip {
+public class CoinFlip extends Tower {
     private final Random random;
-    private final Scanner scanner;
+    private Scanner scanner;
     private boolean trialCompleted;
 
+    /**
+     * Constructs the Floor 3 Coin Flip trial.
+     */
     public CoinFlip() {
+        super(3, "The Gambler's Den & Iron Coin Flip (Floor 3 Trial)");
         this.random = new Random();
         this.scanner = new Scanner(System.in);
         this.trialCompleted = false;
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+        this.trialCompleted = false;
+    }
+
+    @Override
+    protected void onTrialDestroyed(Player player) {
+        System.out.println("The Gambler laughs: 'You can't smash a coin toss, little green-skin! Call Heads or Tails.'");
+    }
+
+    @Override
+    public boolean play(Player player, Scanner sharedScanner) {
+        if (player.isFloor3TrialCleared() || player.isFloor5CoinFlipCleared()) {
+            System.out.println("You have already beaten the Iron Coin Flip! Ascend to Floor 4.");
+            return true;
+        }
+        this.scanner = sharedScanner;
+
+        boolean inDen = true;
+        while (inDen && !player.isFloor3TrialCleared() && player.getCurrentFloor() == 3) {
+            System.out.println("\n=== " + roomName + " ===");
+            System.out.printf("Current Coin Flip Win Chance: %.0f%%%n", player.getCoinFlipWinChance() * 100);
+            System.out.println("1 = Talk to the Gambler NPC");
+            System.out.println("2 = Train at the Coin Flip Table");
+            System.out.println("3 = Face the Spectral Arbiter (Coin Flip Trial)");
+            System.out.println("4 = Step back to Floor 3 menu");
+            System.out.print("Enter choice (1-4): ");
+            String choice = sharedScanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    player.setGoblinStage(2);
+                    System.out.println("\nThe Gambler flinches as you step into the lantern light:");
+                    System.out.println("'Whoa! You look weird—moss-green skin, pointed ears, yellow eyes...");
+                    System.out.println(" Have you not looked in a mirror since stepping into this tower?'");
+                    System.out.println(talkToGambler(player));
+                    break;
+                case "2":
+                    player.setGoblinStage(2);
+                    System.out.println("\nYour clawed, green fingers snatch the iron coin with eerie goblin speed!");
+                    System.out.println(trainCoinFlip(player));
+                    break;
+                case "3":
+                    boolean won = startTrial(player);
+                    if (won) {
+                        player.setFloor3TrialCleared(true);
+                        System.out.println("The staircase to Floor 4 is now unlocked!");
+                    }
+                    inDen = false;
+                    break;
+                case "4":
+                    inDen = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter 1-4.");
+            }
+        }
+        return player.isFloor3TrialCleared();
+    }
+
     /**
-     * Triggered when the player talks to the Gambler NPC on a previous floor.
+     * Triggered when the player talks to the Gambler NPC.
+     *
+     * @param player the active player
+     * @return dialogue text
      */
     public String talkToGambler(Player player) {
         if (player.hasTalkedToGambler()) {
@@ -26,11 +95,14 @@ public class CoinFlip {
         }
         player.setTalkedToGambler(true);
         return "You speak with the Gambler. He shows you how the tower's coins are weighted. "
-                + "(Coin flip odds increased!)";
+                + "(Coin flip odds increased by +15%!)";
     }
 
     /**
-     * Triggered when the player practices coin flipping on a previous floor.
+     * Triggered when the player practices coin flipping at the training table.
+     *
+     * @param player the active player
+     * @return training feedback text
      */
     public String trainCoinFlip(Player player) {
         if (player.hasTrainedCoinFlip()) {
@@ -38,17 +110,20 @@ public class CoinFlip {
         }
         player.setTrainedCoinFlip(true);
         return "You spend time practicing the toss and catching the glint of the coin in the dark. "
-                + "(Coin flip odds increased!)";
+                + "(Coin flip odds increased by +15%!)";
     }
 
     /**
      * Starts the interactive Coin Flip trial for the given player.
+     *
+     * @param player the active player
+     * @return true if the player won the toss, false otherwise
      */
     public boolean startTrial(Player player) {
         this.trialCompleted = false;
         double winChance = player.getCoinFlipWinChance();
 
-        System.out.println("A spectral figure holds a heavy iron coin before the final staircase.");
+        System.out.println("\nA spectral figure holds a heavy iron coin before the staircase to Floor 4.");
         System.out.printf("Current chance of calling the flip correctly: %.0f%%%n", winChance * 100);
 
         String call = promptForCall();
@@ -61,7 +136,8 @@ public class CoinFlip {
         if (won) {
             this.trialCompleted = true;
             player.setFloor5CoinFlipCleared(true);
-            System.out.println("The coin lands on " + call + "! The final trial is complete.");
+            player.setFloor3TrialCleared(true);
+            System.out.println("The coin lands on " + call + "! The Coin Flip trial is complete.");
         } else {
             String opposite = call.equals("Heads") ? "Tails" : "Heads";
             System.out.println("The coin lands on " + opposite + ". You lost the toss.");
@@ -91,6 +167,10 @@ public class CoinFlip {
 
     /**
      * Evaluates a single coin flip using the player's current modified odds.
+     *
+     * @param player     the active player
+     * @param playerCall "Heads" or "Tails"
+     * @return true if the player wins the flip, false otherwise
      */
     public boolean evaluateFlip(Player player, String playerCall) {
         if (playerCall == null || (!playerCall.equalsIgnoreCase("Heads")
@@ -109,12 +189,10 @@ public class CoinFlip {
         Player player = new Player("Goblin");
         CoinFlip coinFlip = new CoinFlip();
 
-        // Simulate talking to the NPC and training on an earlier floor
         System.out.println(coinFlip.talkToGambler(player));
         System.out.println(coinFlip.trainCoinFlip(player));
         System.out.println();
 
-        // Run the trial
         coinFlip.startTrial(player);
     }
 }
