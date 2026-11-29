@@ -55,7 +55,7 @@ public class TrickyTower {
                     player.getCoinFlipWinChance() * 100);
             System.out.println("----------------------------------------------------------/n");
 
-            displayFloorOptions(floor + "/n");
+            displayFloorOptions(floor);
             System.out.print("Enter choice: ");
             String choice = scanner.nextLine().trim();
 
