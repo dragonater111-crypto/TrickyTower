@@ -53,10 +53,10 @@ public class TrickyTower {
                     player.getFormTitle(),
                     player.isFloorCleared(floor) ? "YES" : "NO",
                     player.getCoinFlipWinChance() * 100);
-            System.out.println("----------------------------------------------------------");
+            System.out.println("----------------------------------------------------------/n");
 
             displayFloorOptions(floor);
-            System.out.print("Enter choice: ");
+            System.out.print("/nEnter choice: ");
             String choice = scanner.nextLine().trim();
 
             if (choice.equals("0")) {
