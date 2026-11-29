@@ -47,7 +47,7 @@ public class TrickyTower {
             int floor = player.getCurrentFloor();
             Tower activeTrial = trials[floor - 1];
 
-            System.out.println("\n----------------------------------------------------------");
+            System.out.println("/n----------------------------------------------------------");
             System.out.printf("FLOOR %d / 4 | %s%n", floor, activeTrial.getRoomName());
             System.out.printf("Self: %s | Trial Cleared: %s | Coin Odds: %.0f%%%n",
                     player.getFormTitle(),
@@ -55,8 +55,8 @@ public class TrickyTower {
                     player.getCoinFlipWinChance() * 100);
             System.out.println("----------------------------------------------------------/n");
 
-            displayFloorOptions(floor);
-            System.out.print("/nEnter choice: ");
+            displayFloorOptions(floor + "/n");
+            System.out.print("Enter choice: ");
             String choice = scanner.nextLine().trim();
 
             if (choice.equals("0")) {
