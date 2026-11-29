@@ -35,7 +35,7 @@ public class TrickyTower {
         System.out.println("                 WELCOME TO TRICKY TOWER                  ");
         System.out.println("==========================================================");
         System.out.println("You awaken on Floor 1 with no memory of how you arrived.");
-        System.out.println("Your fingernails look strangely dark and hooked in the torchlight...");
+        System.out.println("Your fingernails look strangely dark and hooked in the torchlight.../n");
 
         boolean running = true;
         while (running && !player.hasEscapedTower()) {
