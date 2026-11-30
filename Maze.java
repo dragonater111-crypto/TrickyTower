@@ -102,19 +102,17 @@ public class Maze extends Tower {
     // Prompts the user to pick Forward, Left, or Right.
     private String promptForMove() {
         System.out.println();
-        System.out.println("Which way do you want to move?");
-        System.out.println("1 = Forward");
-        System.out.println("2 = Left");
-        System.out.println("3 = Right");
-        System.out.print("Enter choice (1-3): ");
+		System.out.println("Which way do you want to move?");
+		System.out.println("Forward, Left, Right");
+		System.out.print("Enter choice: ");
 
         String input = scanner.nextLine().trim();
 
         switch (input) {
-            case "1": return "Forward";
-            case "2": return "Left";
-            case "3": return "Right";
-            default: return null;
+			case "Forward": return "Forward";
+			case "Left": return "Left";
+			case "Right": return "Right";
+			default: return null;
         }
     }
 
