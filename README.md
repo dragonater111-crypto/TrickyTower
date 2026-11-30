@@ -5,6 +5,7 @@ A console-based, four-floor OOP adventure written in pure Java with no external 
 ### Requirements
 
 - **JDK 11+** (`javac` and `java` available on your `PATH`).
+- You can download it from here: https://developers.redhat.com/products/openjdk/download
 
 ### 1. Get the Source
 
